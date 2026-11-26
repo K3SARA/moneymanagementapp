@@ -1,23 +1,12 @@
-import { NativeModules, Platform } from 'react-native';
 import type { BankAccount, BootstrapData, ExpenseReport, Transaction } from './types';
+
+const DEFAULT_RAILWAY_URL = 'https://moneymanagementapp-production-a7b9b1cd.up.railway.app';
 
 function resolveApiUrl(): string {
   const envUrl = process.env.EXPO_PUBLIC_API_URL;
   if (envUrl) return envUrl.replace(/\/$/, '');
 
-  if (Platform.OS === 'web' && typeof window !== 'undefined') {
-    return `http://${window.location.hostname}:4000`;
-  }
-
-  const scriptURL: string | undefined = NativeModules?.SourceCode?.scriptURL;
-  if (scriptURL) {
-    const match = scriptURL.match(/^https?:\/\/([^:/]+)/);
-    if (match?.[1]) {
-      return `http://${match[1]}:4000`;
-    }
-  }
-
-  return 'http://localhost:4000';
+  return DEFAULT_RAILWAY_URL;
 }
 
 export const API_URL = resolveApiUrl();
