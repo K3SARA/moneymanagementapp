@@ -1,0 +1,8 @@
+{
+  "name": "money-management-app",
+  "private": true,
+  "scripts": {
+    "build": "npm ci --prefix backend",
+    "start": "npm start --prefix backend"
+  }
+}
